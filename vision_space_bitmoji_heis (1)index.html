@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Space</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#06071a;--surf:#0e1028;--card:#14162f;--border:#1f2248;
+--c1:#00e5ff;--c2:#cc00ff;--c3:#ff6600;--c4:#ffcc00;
+--txt:#eef0ff;--muted:#5a6090;
+--ff:'Nunito',sans-serif;--fb:'Orbitron',monospace;
+}
+body{background:var(--bg);color:var(--txt);font-family:var(--ff);min-height:100vh;overflow-x:hidden}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d,3s) ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.7}}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(6,7,26,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);height:58px;display:flex;align-items:center;padding:0 1.5rem;gap:2rem}
+.logo{font-family:var(--fb);font-size:1.1rem;font-weight:900;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;cursor:pointer;flex-shrink:0}
+.nav-links{display:flex;gap:1.2rem;margin-left:auto}
+.nl{color:var(--muted);font-size:.82rem;cursor:pointer;transition:color .2s;font-weight:700;letter-spacing:.05em}
+.nl:hover{color:var(--c1)}
+.page{display:none;min-height:100vh;padding-top:58px;position:relative;z-index:1}
+.page.active{display:block}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 58px);padding:2rem;text-align:center}
+.hl{font-family:var(--fb);font-size:clamp(2.2rem,7vw,4.5rem);font-weight:900;background:linear-gradient(135deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.3rem;animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 15px rgba(0,229,255,.3))}50%{filter:drop-shadow(0 0 30px rgba(204,0,255,.5))}}
+.htag{color:var(--muted);font-size:.95rem;margin-bottom:2rem;letter-spacing:.08em;font-weight:600}
+.sbox{width:100%;max-width:640px;position:relative;margin-bottom:1rem}
+.sinp{width:100%;padding:.9rem 1.4rem;padding-right:5rem;font-size:1rem;font-family:var(--ff);background:var(--card);border:2px solid var(--border);border-radius:50px;color:var(--txt);outline:none;transition:all .3s;font-weight:600}
+.sinp:focus{border-color:var(--c1);box-shadow:0 0 0 4px rgba(0,229,255,.08)}
+.sbtn{position:absolute;right:7px;top:50%;transform:translateY(-50%);background:linear-gradient(135deg,var(--c1),var(--c2));border:none;border-radius:50px;padding:.55rem 1.3rem;color:#000;font-weight:800;font-family:var(--ff);cursor:pointer;font-size:.85rem}
+.stags{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center}
+.stag{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:.25rem .8rem;font-size:.78rem;color:var(--muted);cursor:pointer;transition:all .2s;font-weight:700}
+.stag:hover{border-color:var(--c1);color:var(--c1)}
+.rpage{padding:78px 1rem 2rem;max-width:860px;margin:0 auto}
+.rbar{display:flex;gap:.5rem;margin-bottom:1.2rem}
+.rinp{flex:1;padding:.7rem 1.1rem;font-family:var(--ff);background:var(--card);border:2px solid var(--border);border-radius:12px;color:var(--txt);outline:none;font-size:.95rem;font-weight:600}
+.rinp:focus{border-color:var(--c1)}
+.rbtn{background:linear-gradient(135deg,var(--c1),var(--c2));border:none;border-radius:12px;padding:0 1.3rem;color:#000;font-weight:800;cursor:pointer}
+.rcnt{color:var(--muted);font-size:.82rem;margin-bottom:1.2rem}
+.rc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.4rem;margin-bottom:.8rem;cursor:pointer;transition:all .2s;text-decoration:none;display:block}
+.rc:hover{border-color:var(--c1);transform:translateY(-2px)}
+.rurl{font-size:.72rem;color:var(--c1);margin-bottom:.25rem;font-weight:700}
+.rtit{font-size:1.05rem;font-weight:800;color:var(--txt);margin-bottom:.35rem}
+.rdsc{font-size:.84rem;color:var(--muted);line-height:1.5}
+.rmeta{display:flex;gap:.6rem;margin-top:.4rem;flex-wrap:wrap}
+.rtag{font-size:.7rem;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.18);border-radius:6px;padding:2px 7px;color:var(--c1);font-weight:700}
+
+/* HEIS BUTTON */
+#hbtn{position:fixed;bottom:1.3rem;right:1.3rem;z-index:300;width:68px;height:68px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--c2),var(--c1));padding:4px;animation:bob 3s ease-in-out infinite;transition:transform .2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#hbtn:hover{transform:scale(1.1) !important}
+#hbtn svg{width:60px;height:60px;border-radius:50%;display:block}
+
+/* HEIS PANEL */
+#hpanel{position:fixed;bottom:5.5rem;right:1.3rem;width:min(390px,94vw);max-height:72vh;background:var(--surf);border:1px solid var(--border);border-radius:22px;z-index:300;display:none;flex-direction:column;overflow:hidden}
+#hpanel.open{display:flex;animation:slideup .25s ease}
+@keyframes slideup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hhead{padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem;border-bottom:1px solid var(--border);background:rgba(14,16,40,.8)}
+.htabs{display:flex;border-bottom:1px solid var(--border)}
+.htab{flex:1;padding:.5rem;font-size:.78rem;font-family:var(--ff);background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted);cursor:pointer;font-weight:700;transition:all .2s}
+.htab.active{color:var(--c1);border-bottom-color:var(--c1)}
+.hbody{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.msgs{flex:1;padding:.75rem;overflow-y:auto}
+.msg{margin-bottom:.7rem;display:flex;gap:.4rem;align-items:flex-end}
+.msg.u{flex-direction:row-reverse}
+.bub{max-width:78%;padding:.55rem .85rem;border-radius:16px;font-size:.85rem;line-height:1.45;font-weight:600}
+.msg.b .bub{background:var(--card);border:1px solid var(--border);color:var(--txt)}
+.msg.u .bub{background:linear-gradient(135deg,var(--c2),var(--c1));color:#000}
+.hinput{display:flex;gap:.4rem;padding:.7rem;border-top:1px solid var(--border)}
+.hinp{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.48rem .75rem;color:var(--txt);font-family:var(--ff);font-size:.85rem;outline:none;font-weight:600}
+.hinp:focus{border-color:var(--c1)}
+.hsend{background:linear-gradient(135deg,var(--c2),var(--c1));border:none;border-radius:10px;padding:.48rem .9rem;color:#000;font-weight:800;cursor:pointer;font-size:.82rem}
+.custbody{padding:.6rem .8rem;overflow-y:auto}
+.cs{margin-bottom:.9rem}
+.ctit{font-size:.7rem;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;text-transform:uppercase}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:.3rem}
+.ci{background:var(--card);border:2px solid var(--border);border-radius:9px;padding:.35rem .2rem;text-align:center;cursor:pointer;transition:all .2s;font-size:.68rem;color:var(--muted);font-weight:700}
+.ci:hover,.ci.on{border-color:var(--c1);color:var(--c1);background:rgba(0,229,255,.06)}
+.crow{display:flex;gap:.35rem;flex-wrap:wrap}
+.sw{width:26px;height:26px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .2s;flex-shrink:0}
+.sw.on{border-color:var(--txt);transform:scale(1.2)}
+.typing{display:flex;gap:3px;padding:.5rem .8rem}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bd 1s infinite}
+.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes bd{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.hname{font-family:var(--fb);font-size:.88rem;font-weight:700;color:var(--c1)}
+.hstat{font-size:.7rem;color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<nav>
+  <div class="logo" onclick="showPage('home')">VISION SPACE</div>
+  <div class="nav-links">
+    <span class="nl" onclick="showPage('home')">Home</span>
+    <span class="nl" onclick="qs('technology')">Tech</span>
+    <span class="nl" onclick="qs('science')">Science</span>
+    <span class="nl" onclick="qs('news')">News</span>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hl">VISION SPACE</div>
+    <div class="htag">Explore the universe of knowledge</div>
+    <div class="sbox">
+      <input class="sinp" id="hs" placeholder="Search anything..." onkeydown="if(event.key==='Enter')ds()">
+      <button class="sbtn" onclick="ds()">SEARCH</button>
+    </div>
+    <div class="stags">
+      <span class="stag" onclick="qs('artificial intelligence')">AI</span>
+      <span class="stag" onclick="qs('space')">Space</span>
+      <span class="stag" onclick="qs('programming')">Code</span>
+      <span class="stag" onclick="qs('music')">Music</span>
+      <span class="stag" onclick="qs('science')">Science</span>
+      <span class="stag" onclick="qs('gaming')">Gaming</span>
+      <span class="stag" onclick="qs('health')">Health</span>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-results">
+  <div class="rpage">
+    <div class="rbar">
+      <input class="rinp" id="rs" placeholder="Search..." onkeydown="if(event.key==='Enter')ds()">
+      <button class="rbtn" onclick="ds()">GO</button>
+    </div>
+    <div class="rcnt" id="rcnt"></div>
+    <div id="rlist"></div>
+  </div>
+</div>
+
+<!-- HEIS BUTTON with bitmoji face preview -->
+<button id="hbtn" onclick="toggleH()" title="Chat with Heis">
+  <svg id="btnface" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="30" cy="30" r="30" fill="#1a0a2e"/>
+    <!-- neck -->
+    <rect x="24" y="44" width="12" height="8" rx="4" fill="#f5c5a3" id="bf-neck"/>
+    <!-- body peek -->
+    <ellipse cx="30" cy="56" rx="16" ry="8" fill="#00e5ff" id="bf-body"/>
+    <!-- head -->
+    <ellipse cx="30" cy="28" rx="17" ry="18" fill="#f5c5a3" id="bf-head"/>
+    <!-- cheeks -->
+    <ellipse cx="16" cy="32" rx="5" ry="3.5" fill="#ffb3c1" opacity=".5" id="bf-cheekl"/>
+    <ellipse cx="44" cy="32" rx="5" ry="3.5" fill="#ffb3c1" opacity=".5" id="bf-cheekr"/>
+    <!-- hair default brown -->
+    <ellipse cx="30" cy="13" rx="17" ry="10" fill="#3d1f00" id="bf-hair"/>
+    <rect x="13" y="12" width="34" height="8" rx="4" fill="#3d1f00" id="bf-hairband"/>
+    <!-- ears -->
+    <ellipse cx="13" cy="28" rx="4" ry="5" fill="#f5c5a3" id="bf-earl"/>
+    <ellipse cx="47" cy="28" rx="4" ry="5" fill="#f5c5a3" id="bf-earr"/>
+    <!-- whites of eyes -->
+    <ellipse cx="22" cy="27" rx="6" ry="6.5" fill="#fff"/>
+    <ellipse cx="38" cy="27" rx="6" ry="6.5" fill="#fff"/>
+    <!-- irises -->
+    <circle cx="22" cy="28" r="4" fill="#3d1f00" id="bf-eyel"/>
+    <circle cx="38" cy="28" r="4" fill="#3d1f00" id="bf-eyer"/>
+    <!-- pupils -->
+    <circle cx="23" cy="27" r="1.5" fill="#fff"/>
+    <circle cx="39" cy="27" r="1.5" fill="#fff"/>
+    <!-- lashes top -->
+    <path d="M16 22 Q19 19 22 22" stroke="#222" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M32 22 Q35 19 38 22" stroke="#222" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <!-- eyebrows -->
+    <path d="M16 21 Q22 18 28 21" stroke="#3d1f00" stroke-width="2" fill="none" stroke-linecap="round" id="bf-brow-l"/>
+    <path d="M32 21 Q38 18 44 21" stroke="#3d1f00" stroke-width="2" fill="none" stroke-linecap="round" id="bf-brow-r"/>
+    <!-- nose -->
+    <ellipse cx="30" cy="34" rx="3" ry="2" fill="#e8a882"/>
+    <circle cx="27.5" cy="35" r="1.2" fill="#d4896a"/>
+    <circle cx="32.5" cy="35" r="1.2" fill="#d4896a"/>
+    <!-- mouth smile -->
+    <path d="M23 38 Q30 44 37 38" stroke="#c04060" stroke-width="2" fill="none" stroke-linecap="round" id="bf-mouth"/>
+    <!-- teeth -->
+    <path d="M24 39 Q30 43 36 39" fill="#fff" opacity=".9"/>
+    <!-- lip -->
+    <path d="M23 38 Q27 36 30 38 Q33 36 37 38" fill="#e06080" opacity=".7"/>
+  </svg>
+</button>
+
+<!-- HEIS PANEL -->
+<div id="hpanel">
+  <div class="hhead">
+    <!-- full bitmoji character in header -->
+    <div style="width:52px;height:52px;flex-shrink:0;cursor:pointer" onclick="switchTab('customize')" title="Customize Heis">
+      <svg id="mainface" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+        <!-- bg circle -->
+        <circle cx="40" cy="40" r="38" fill="#1a0a2e"/>
+        <!-- BODY / OUTFIT -->
+        <rect x="14" y="72" width="52" height="30" rx="10" fill="#00e5ff" id="m-body"/>
+        <rect x="14" y="72" width="52" height="30" rx="10" fill="transparent" id="m-shirt" opacity=".9"/>
+        <!-- collar -->
+        <path d="M28 72 L40 82 L52 72" fill="#fff" opacity=".3" id="m-collar"/>
+        <!-- neck -->
+        <rect x="32" y="60" width="16" height="14" rx="6" fill="#f5c5a3" id="m-neck"/>
+        <!-- HAIR BACK layer -->
+        <g id="m-hairback"></g>
+        <!-- HEAD -->
+        <ellipse cx="40" cy="38" rx="23" ry="25" fill="#f5c5a3" id="m-head"/>
+        <!-- EARS -->
+        <ellipse cx="17" cy="38" rx="5" ry="6.5" fill="#f5c5a3" id="m-earL"/>
+        <ellipse cx="63" cy="38" rx="5" ry="6.5" fill="#f5c5a3" id="m-earR"/>
+        <ellipse cx="17" cy="38" rx="3" ry="4.5" fill="#e8a882"/>
+        <ellipse cx="63" cy="38" rx="3" ry="4.5" fill="#e8a882"/>
+        <!-- EARRINGS -->
+        <g id="m-earrings" display="none">
+          <circle cx="17" cy="46" r="3" fill="#ffcc00" stroke="#ff6600" stroke-width="1"/>
+          <circle cx="63" cy="46" r="3" fill="#ffcc00" stroke="#ff6600" stroke-width="1"/>
+        </g>
+        <!-- CHEEKS -->
+        <ellipse cx="22" cy="43" rx="6.5" ry="4.5" fill="#ffb3c1" opacity=".55" id="m-cheekL"/>
+        <ellipse cx="58" cy="43" rx="6.5" ry="4.5" fill="#ffb3c1" opacity=".55" id="m-cheekR"/>
+        <!-- HAIR FRONT -->
+        <g id="m-hair">
+          <ellipse cx="40" cy="16" rx="23" ry="13" fill="#3d1f00"/>
+          <rect x="17" y="15" width="46" height="10" rx="5" fill="#3d1f00"/>
+          <!-- fringe -->
+          <path d="M17 22 Q25 30 33 22 Q37 28 43 22 Q51 30 60 22 Q65 18 63 14 Q50 8 40 8 Q28 8 17 14 Z" fill="#3d1f00"/>
+        </g>
+        <!-- HAT layer on top of hair -->
+        <g id="m-hat"></g>
+        <!-- GLASSES -->
+        <g id="m-glasses" display="none">
+          <rect x="20" y="31" width="16" height="11" rx="5" fill="none" stroke="#333" stroke-width="2"/>
+          <rect x="44" y="31" width="16" height="11" rx="5" fill="none" stroke="#333" stroke-width="2"/>
+          <line x1="36" y1="36" x2="44" y2="36" stroke="#333" stroke-width="1.5"/>
+          <line x1="20" y1="36" x2="14" y2="34" stroke="#333" stroke-width="1.5"/>
+          <line x1="60" y1="36" x2="66" y2="34" stroke="#333" stroke-width="1.5"/>
+        </g>
+        <!-- SUNGLASSES -->
+        <g id="m-sunglasses" display="none">
+          <rect x="19" y="30" width="18" height="12" rx="6" fill="#111" opacity=".85" stroke="#888" stroke-width="1"/>
+          <rect x="43" y="30" width="18" height="12" rx="6" fill="#111" opacity=".85" stroke="#888" stroke-width="1"/>
+          <line x1="37" y1="36" x2="43" y2="36" stroke="#888" stroke-width="1.5"/>
+          <line x1="19" y1="36" x2="13" y2="34" stroke="#888" stroke-width="1.5"/>
+          <line x1="61" y1="36" x2="67" y2="34" stroke="#888" stroke-width="1.5"/>
+        </g>
+        <!-- EYEBROWS -->
+        <path d="M21 28 Q28 24 35 28" stroke="#3d1f00" stroke-width="2.5" fill="none" stroke-linecap="round" id="m-browL"/>
+        <path d="M45 28 Q52 24 59 28" stroke="#3d1f00" stroke-width="2.5" fill="none" stroke-linecap="round" id="m-browR"/>
+        <!-- EYE WHITES -->
+        <ellipse cx="28" cy="37" rx="8" ry="8.5" fill="#fff"/>
+        <ellipse cx="52" cy="37" rx="8" ry="8.5" fill="#fff"/>
+        <!-- IRISES -->
+        <circle cx="28" cy="38" r="5.5" fill="#3d1f00" id="m-irisL"/>
+        <circle cx="52" cy="38" r="5.5" fill="#3d1f00" id="m-irisR"/>
+        <!-- PUPILS -->
+        <circle cx="29.5" cy="36.5" r="2" fill="#fff"/>
+        <circle cx="53.5" cy="36.5" r="2" fill="#fff"/>
+        <circle cx="28" cy="38" r="1.2" fill="#000"/>
+        <circle cx="52" cy="38" r="1.2" fill="#000"/>
+        <!-- LASHES -->
+        <path d="M20 29 Q24 25 28 29" stroke="#222" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M44 29 Q48 25 52 29" stroke="#222" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <line x1="20" y1="29" x2="18" y2="25" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="52" y1="29" x2="58" y2="25" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- NOSE -->
+        <ellipse cx="40" cy="46" rx="4" ry="2.8" fill="#e8a882"/>
+        <circle cx="37" cy="47.5" r="1.6" fill="#d4896a"/>
+        <circle cx="43" cy="47.5" r="1.6" fill="#d4896a"/>
+        <!-- MOUTH -->
+        <path d="M30 53 Q40 61 50 53" stroke="#c04060" stroke-width="2.2" fill="none" stroke-linecap="round" id="m-mouth"/>
+        <path d="M31 54 Q40 60 49 54" fill="#fff" opacity=".85"/>
+        <path d="M30 53 Q35 50 40 53 Q45 50 50 53" fill="#e06080" opacity=".8"/>
+        <!-- ACCESSORIES -->
+        <g id="m-cape" display="none">
+          <path d="M14 78 Q5 92 14 100 Q26 88 40 86 Q54 88 66 100 Q75 92 66 78Z" fill="#cc00ff" opacity=".75"/>
+        </g>
+        <g id="m-necklace" display="none">
+          <path d="M26 69 Q40 76 54 69" fill="none" stroke="#ffcc00" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="40" cy="74" r="3.5" fill="#ffcc00"/>
+        </g>
+        <g id="m-tie" display="none">
+          <polygon points="36,72 44,72 42,88 40,92 38,88" fill="#ff3366"/>
+          <rect x="36" y="70" width="8" height="4" rx="1" fill="#cc0044"/>
+        </g>
+        <g id="m-hoodie-strings" display="none">
+          <line x1="35" y1="75" x2="33" y2="90" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+          <line x1="45" y1="75" x2="47" y2="90" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="hname">HEIS</div>
+      <div class="hstat" id="hstat">Online · tap to customize</div>
+    </div>
+    <button onclick="toggleH()" style="margin-left:auto;background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:.2rem .4rem">✕</button>
+  </div>
+
+  <div class="htabs">
+    <button class="htab active" id="tc" onclick="switchTab('chat')">Chat</button>
+    <button class="htab" id="tx" onclick="switchTab('customize')">Customize</button>
+  </div>
+
+  <div class="hbody" id="chatarea">
+    <div class="msgs" id="chatmsgs">
+      <div class="msg b"><div class="bub">Hey! I'm Heis! Ask me anything or let's explore Vision Space together!</div></div>
+    </div>
+    <div class="hinput">
+      <input class="hinp" id="hmsg" placeholder="Message Heis..." onkeydown="if(event.key==='Enter')sendH()">
+      <button class="hsend" onclick="sendH()">Send</button>
+    </div>
+  </div>
+
+  <div style="display:none;flex:1;overflow:hidden" id="custarea">
+    <div class="custbody" style="height:100%;overflow-y:auto">
+
+      <div class="cs">
+        <div class="ctit">Skin tone</div>
+        <div class="crow" id="skin-row">
+          <div class="sw on" style="background:#f5c5a3" data-v="#f5c5a3" onclick="setSkin(this)"></div>
+          <div class="sw" style="background:#e8a96a" data-v="#e8a96a" onclick="setSkin(this)"></div>
+          <div class="sw" style="background:#c87941" data-v="#c87941" onclick="setSkin(this)"></div>
+          <div class="sw" style="background:#8d4a1e" data-v="#8d4a1e" onclick="setSkin(this)"></div>
+          <div class="sw" style="background:#5c2d0a" data-v="#5c2d0a" onclick="setSkin(this)"></div>
+          <div class="sw" style="background:#ffeedd" data-v="#ffeedd" onclick="setSkin(this)"></div>
+        </div>
+      </div>
+
+      <div class="cs">
+        <div class="ctit">Hair color</div>
+        <div class="crow" id="hair-row">
+          <div class="sw on" style="background:#3d1f00" data-v="#3d1f00" onclick="setHairColor(this)"></div>
+          <div class="sw" style="background:#000" data-v="#000" onclick="setHairColor(this)"></div>
+          <div class="sw" style="background:#c8860a" data-v="#c8860a" onclick="setHairColor(this)"></div>
+          <div class="sw" style="background:#d4a017" data-v="#d4a017" onclick="setHairColor(this)"></div>
+          <div class="sw" style="background:#cc0055" data-v="#cc0055" onclick="setHairColor(this)"></div>
+          <div class="sw" style="background:#00cccc" data-v="#00cccc" onclick="setHairColor(this)"></div>
+          <div class="sw" style="background:#7700cc" data-v="#7700cc" onclick="setHairColor(this)"></div>
+          <div class="sw" style="background:#eee" data-v="#eee" onclick="setHairColor(this)"></div>
+          <div class="sw" style="background:#ff5500" data-v="#ff5500" onclick="setHairColor(this)"></div>
+          <div class="sw" style="background:#ff99cc" data-v="#ff99cc" onclick="setHairColor(this)"></div>
+        </div>
+      </div>
+
+      <div class="cs">
+        <div class="ctit">Eye color</div>
+        <div class="crow" id="eye-row">
+          <div class="sw on" style="background:#3d1f00" data-v="#3d1f00" onclick="setEyeColor(this)"></div>
+          <div class="sw" style="background:#1a5c8a" data-v="#1a5c8a" onclick="setEyeColor(this)"></div>
+          <div class="sw" style="background:#2e7d32" data-v="#2e7d32" onclick="setEyeColor(this)"></div>
+          <div class="sw" style="background:#6a0dad" data-v="#6a0dad" onclick="setEyeColor(this)"></div>
+          <div class="sw" style="background:#888" data-v="#888" onclick="setEyeColor(this)"></div>
+          <div class="sw" style="background:#cc2200" data-v="#cc2200" onclick="setEyeColor(this)"></div>
+        </div>
+      </div>
+
+      <div class="cs">
+        <div class="ctit">Hairstyle</div>
+        <div class="cgrid" id="hair-grid"></div>
+      </div>
+
+      <div class="cs">
+        <div class="ctit">Outfit</div>
+        <div class="cgrid" id="outfit-grid"></div>
+      </div>
+
+      <div class="cs">
+        <div class="ctit">Hat</div>
+        <div class="cgrid" id="hat-grid"></div>
+      </div>
+
+      <div class="cs">
+        <div class="ctit">Glasses</div>
+        <div class="cgrid" id="glass-grid"></div>
+      </div>
+
+      <div class="cs">
+        <div class="ctit">Accessories</div>
+        <div class="cgrid" id="accgrid"></div>
+      </div>
+
+      <div class="cs">
+        <div class="ctit">Expression</div>
+        <div class="cgrid" id="expr-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// STARS
+(function(){const s=document.getElementById('stars');for(let i=0;i<100;i++){const d=document.createElement('div');d.className='star';const z=Math.random()*2+.5;d.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s`;s.appendChild(d);}})();
+
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');}
+
+// SEARCH
+const DB={
+  default:[
+    {url:'https://en.wikipedia.org',title:'Wikipedia – Free Encyclopedia',desc:'World\'s largest free encyclopedia with millions of articles in hundreds of languages.',tags:['Encyclopedia','Free']},
+    {url:'https://scholar.google.com',title:'Google Scholar – Academic Research',desc:'Search scholarly literature across all disciplines including articles, theses, books.',tags:['Academic','Research']},
+    {url:'https://github.com',title:'GitHub – Code Hosting Platform',desc:'The world\'s leading software development and version control platform.',tags:['Code','Open Source']},
+    {url:'https://stackoverflow.com',title:'Stack Overflow – Developer Q&A',desc:'The most trusted online community for developers to learn and share knowledge.',tags:['Dev','Q&A']},
+    {url:'https://arxiv.org',title:'arXiv – Open Access Research',desc:'Free archive for scholarly articles in science, math, computer science and more.',tags:['Science','Papers']},
+  ],
+  technology:[
+    {url:'https://techcrunch.com',title:'TechCrunch – Tech News',desc:'Breaking technology news, analysis and opinion. Covers startups, AI, gadgets and more.',tags:['News','Tech']},
+    {url:'https://wired.com',title:'WIRED – Future of Technology',desc:'In-depth coverage of technology trends and how they shape business and culture.',tags:['Culture','Innovation']},
+    {url:'https://github.com/trending',title:'GitHub Trending',desc:'See what repositories the GitHub community is most excited about today.',tags:['Code','Trending']},
+    {url:'https://news.ycombinator.com',title:'Hacker News',desc:'Social news for computer science and entrepreneurship by Y Combinator.',tags:['Community','Startups']},
+  ],
+  'artificial intelligence':[
+    {url:'https://openai.com',title:'OpenAI – AI Research',desc:'An AI safety company. Home to GPT-4, DALL-E and ChatGPT.',tags:['AI','Research']},
+    {url:'https://deepmind.com',title:'DeepMind',desc:'Leading AI research. Created AlphaGo, AlphaFold and Gemini.',tags:['AI','Science']},
+    {url:'https://huggingface.co',title:'Hugging Face – AI Model Hub',desc:'Thousands of models and datasets for the machine learning community.',tags:['Models','Open Source']},
+    {url:'https://anthropic.com',title:'Anthropic – AI Safety',desc:'AI safety company building reliable AI systems. Creator of Claude.',tags:['AI','Safety']},
+  ],
+  space:[
+    {url:'https://nasa.gov',title:'NASA',desc:'The latest NASA missions, images, and news about space exploration.',tags:['Space','Science']},
+    {url:'https://spacex.com',title:'SpaceX',desc:'Designing, manufacturing and launching rockets. Working to make humanity multiplanetary.',tags:['Rockets','Mars']},
+    {url:'https://jwst.nasa.gov',title:'James Webb Telescope',desc:'The most powerful space telescope ever built. Exploring the universe\'s first light.',tags:['Telescope','NASA']},
+  ],
+  programming:[
+    {url:'https://developer.mozilla.org',title:'MDN Web Docs',desc:'The best documentation for HTML, CSS, JavaScript, and Web APIs.',tags:['Docs','Web']},
+    {url:'https://leetcode.com',title:'LeetCode',desc:'Enhance your coding skills and prepare for technical interviews.',tags:['Algorithms','Practice']},
+    {url:'https://codepen.io',title:'CodePen – Frontend Playground',desc:'Build, test, and discover front-end code in the browser.',tags:['CSS','JS']},
+  ],
+};
+function getR(q){const ql=q.toLowerCase();for(const k of Object.keys(DB)){if(ql.includes(k)||k.includes(ql))return DB[k];}const all=[].concat(...Object.values(DB));return all.filter((r,i)=>i<5);}
+function ds(){const src=document.activeElement.id==='rs'?'rs':'hs';const q=document.getElementById(src).value.trim();if(!q)return;document.getElementById(src==='hs'?'rs':'hs').value=q;ps(q);}
+function qs(q){document.getElementById('hs').value=q;document.getElementById('rs').value=q;ps(q);}
+function ps(q){showPage('results');const res=getR(q);document.getElementById('rcnt').textContent=`About ${(res.length*Math.floor(Math.random()*800+100)).toLocaleString()} results for "${q}"`;const l=document.getElementById('rlist');l.innerHTML='';res.forEach(r=>{const a=document.createElement('a');a.className='rc';a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.innerHTML=`<div class="rurl">${r.url.replace('https://','')}</div><div class="rtit">${r.title}</div><div class="rdsc">${r.desc}</div><div class="rmeta">${r.tags.map(t=>`<span class="rtag">${t}</span>`).join('')}</div>`;l.appendChild(a);});}
+
+// HEIS PANEL
+function toggleH(){const p=document.getElementById('hpanel');p.classList.toggle('open');if(p.classList.contains('open'))setTimeout(()=>document.getElementById('hmsg').focus(),200);}
+function switchTab(t){
+  document.getElementById('tc').classList.toggle('active',t==='chat');
+  document.getElementById('tx').classList.toggle('active',t==='customize');
+  const ca=document.getElementById('chatarea');
+  const xa=document.getElementById('custarea');
+  ca.style.display=t==='chat'?'flex':'none';
+  xa.style.display=t==='customize'?'flex':'none';
+}
+// make chatarea flex
+document.getElementById('chatarea').style.display='flex';
+document.getElementById('chatarea').style.flexDirection='column';
+
+// CHAT
+let busy=false;
+function sendH(){
+  if(busy)return;
+  const inp=document.getElementById('hmsg');
+  const m=inp.value.trim();if(!m)return;
+  inp.value='';
+  addMsg(m,'u');
+  busy=true;
+  document.getElementById('hstat').textContent='typing...';
+  const td=document.createElement('div');td.className='msg b';td.id='tdot';td.innerHTML='<div class="bub"><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>';
+  document.getElementById('chatmsgs').appendChild(td);
+  scrollC();
+  (async()=>{
+    try{
+      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:'You are Heis, a fun, energetic, and friendly AI assistant inside Vision Space, a futuristic search engine. Be warm, helpful, conversational and enthusiastic. Use 1-3 short sentences. Add personality!',messages:[{role:'user',content:m}]})});
+      const d=await r.json();
+      const txt=(d.content&&d.content[0]&&d.content[0].text)||"Oops, my circuits got a little tangled! Try asking again!";
+      document.getElementById('tdot')?.remove();
+      addMsg(txt,'b');
+    }catch(e){
+      document.getElementById('tdot')?.remove();
+      addMsg("Oops, connection hiccup! Try again in a sec!","b");
+    }
+    busy=false;document.getElementById('hstat').textContent='Online · tap to customize';
+  })();
+}
+function addMsg(t,r){const d=document.createElement('div');d.className=`msg ${r}`;d.innerHTML=`<div class="bub">${t}</div>`;document.getElementById('chatmsgs').appendChild(d);scrollC();}
+function scrollC(){const e=document.getElementById('chatmsgs');e.scrollTop=e.scrollHeight;}
+
+// CUSTOMIZE
+const hairStyles=[
+  {l:'Curly',fn:()=>{setHairSVG(`<ellipse cx="40" cy="16" rx="24" ry="14" fill="HC"/><circle cx="24" cy="20" r="7" fill="HC"/><circle cx="40" cy="14" r="8" fill="HC"/><circle cx="56" cy="20" r="7" fill="HC"/><circle cx="32" cy="15" r="6" fill="HC"/><circle cx="48" cy="15" r="6" fill="HC"/>`);}},
+  {l:'Long',fn:()=>{setHairSVG(`<ellipse cx="40" cy="16" rx="23" ry="13" fill="HC"/><rect x="17" y="15" width="46" height="9" rx="4" fill="HC"/><rect x="15" y="22" width="8" height="55" rx="4" fill="HC"/><rect x="57" y="22" width="8" height="55" rx="4" fill="HC"/>`);}},
+  {l:'Bun',fn:()=>{setHairSVG(`<ellipse cx="40" cy="16" rx="23" ry="11" fill="HC"/><rect x="17" y="15" width="46" height="8" rx="4" fill="HC"/><circle cx="40" cy="8" r="9" fill="HC"/><circle cx="40" cy="8" r="5" fill="HC" opacity=".6"/>`);}},
+  {l:'Spiky',fn:()=>{setHairSVG(`<rect x="17" y="15" width="46" height="8" rx="2" fill="HC"/><polygon points="22,22 25,5 28,22" fill="HC"/><polygon points="30,22 33,4 36,22" fill="HC"/><polygon points="38,22 41,3 44,22" fill="HC"/><polygon points="46,22 49,5 52,22" fill="HC"/>`);}},
+  {l:'Afro',fn:()=>{setHairSVG(`<ellipse cx="40" cy="18" rx="27" ry="22" fill="HC"/><circle cx="20" cy="22" r="10" fill="HC"/><circle cx="60" cy="22" r="10" fill="HC"/>`);}},
+  {l:'Ponytail',fn:()=>{setHairSVG(`<ellipse cx="40" cy="16" rx="23" ry="12" fill="HC"/><rect x="17" y="14" width="46" height="9" rx="4" fill="HC"/><rect x="55" y="14" width="9" height="35" rx="4" fill="HC"/><ellipse cx="59" cy="50" rx="7" ry="10" fill="HC"/>`);}},
+  {l:'Braids',fn:()=>{setHairSVG(`<ellipse cx="40" cy="16" rx="23" ry="12" fill="HC"/><rect x="17" y="14" width="46" height="9" rx="4" fill="HC"/><path d="M22 24 Q18 40 22 55 Q26 40 22 24" fill="HC"/><path d="M58 24 Q62 40 58 55 Q54 40 58 24" fill="HC"/>`);}},
+  {l:'Buzz',fn:()=>{setHairSVG(`<ellipse cx="40" cy="16" rx="23" ry="11" fill="HC" opacity=".7"/>`);}},
+  {l:'Mohawk',fn:()=>{setHairSVG(`<rect x="35" y="3" width="10" height="20" rx="4" fill="HC"/>`);}},
+  {l:'Wavy',fn:()=>{setHairSVG(`<ellipse cx="40" cy="16" rx="23" ry="13" fill="HC"/><path d="M17 22 Q22 30 27 22 Q32 30 37 22 Q42 30 47 22 Q52 30 57 22 Q60 26 63 22 L63 16 Q50 8 40 8 Q28 8 17 14Z" fill="HC"/>`);}},
+  {l:'None',fn:()=>{setHairSVG('');}},
+];
+const outfits=[
+  {l:'Sky Blue',c:'#00e5ff'},{l:'Purple',c:'#9900ff'},{l:'Pink',c:'#ff3399'},{l:'Red',c:'#ff2222'},{l:'Green',c:'#00cc44'},
+  {l:'Orange',c:'#ff6600'},{l:'Gold',c:'#ffcc00'},{l:'Navy',c:'#0044cc'},{l:'White',c:'#eeeeff'},{l:'Black',c:'#222236'},
+  {l:'Mint',c:'#00ffcc'},{l:'Coral',c:'#ff6688'},{l:'Lavender',c:'#bb88ff'},{l:'Teal',c:'#009977'},{l:'Maroon',c:'#880022'},
+  {l:'Hoodie',c:'#334466'},{l:'Denim',c:'#3355aa'},{l:'Camo',c:'#557744'},
+];
+const hats=[
+  {l:'Cap',fn:()=>setHatSVG(`<rect x="18" y="11" width="44" height="9" rx="4" fill="HC"/><rect x="12" y="18" width="36" height="5" rx="2.5" fill="HC"/>`,true)},
+  {l:'Beanie',fn:()=>setHatSVG(`<ellipse cx="40" cy="14" rx="23" ry="12" fill="HC"/><rect x="17" y="13" width="46" height="7" rx="3" fill="HC" opacity=".7"/><circle cx="40" cy="4" r="5" fill="HC"/>`,true)},
+  {l:'Crown',fn:()=>setHatSVG(`<polygon points="17,18 22,6 28,16 34,4 40,14 46,4 52,16 58,6 63,18" fill="#ffcc00" stroke="#ff6600" stroke-width="1"/>`,true)},
+  {l:'Top Hat',fn:()=>setHatSVG(`<rect x="26" y="1" width="28" height="18" rx="2" fill="HC"/><rect x="16" y="18" width="48" height="5" rx="2.5" fill="HC"/>`,true)},
+  {l:'Halo',fn:()=>setHatSVG(`<ellipse cx="40" cy="4" rx="18" ry="4" fill="none" stroke="#ffdd00" stroke-width="3"/>`,true)},
+  {l:'Party',fn:()=>setHatSVG(`<polygon points="40,0 52,22 28,22" fill="HC"/><circle cx="40" cy="0" r="3" fill="#fff"/>`,true)},
+  {l:'Flower',fn:()=>setHatSVG(`<circle cx="40" cy="8" r="4" fill="#ff3399"/><circle cx="33" cy="10" r="3.5" fill="#ff9900"/><circle cx="47" cy="10" r="3.5" fill="#ff9900"/><circle cx="36" cy="4" r="3.5" fill="#ff3399"/><circle cx="44" cy="4" r="3.5" fill="#ffcc00"/><circle cx="40" cy="8" r="3" fill="#fff"/>`,true)},
+  {l:'None',fn:()=>setHatSVG('',false)},
+];
+const glasses=[
+  {l:'Regular',fn:()=>{showAcc('m-glasses');hideAcc('m-sunglasses');}},
+  {l:'Shades',fn:()=>{hideAcc('m-glasses');showAcc('m-sunglasses');}},
+  {l:'None',fn:()=>{hideAcc('m-glasses');hideAcc('m-sunglasses');}},
+];
+const accs=[
+  {l:'Cape',fn:()=>toggleAcc('m-cape')},
+  {l:'Necklace',fn:()=>toggleAcc('m-necklace')},
+  {l:'Tie',fn:()=>toggleAcc('m-tie')},
+  {l:'Hoodie',fn:()=>toggleAcc('m-hoodie-strings')},
+  {l:'Earrings',fn:()=>toggleAcc('m-earrings')},
+];
+const exprs=[
+  {l:'Happy',fn:()=>setExpr(`M30 53 Q40 61 50 53`)},
+  {l:'Big Smile',fn:()=>setExpr(`M28 52 Q40 63 52 52`)},
+  {l:'Wink',fn:()=>{setExpr(`M30 53 Q40 60 50 53`);wink();}},
+  {l:'Surprised',fn:()=>setExpr(`M36 54 Q40 58 44 54`,true)},
+  {l:'Smirk',fn:()=>setExpr(`M33 54 Q38 58 46 52`)},
+  {l:'Cool',fn:()=>{setExpr(`M31 53 Q40 59 49 53`);showAcc('m-sunglasses');hideAcc('m-glasses');}},
+];
+
+let state={hatColor:'#cc00ff'};
+
+function setHairSVG(svg){
+  const hc=state.hairColor||'#3d1f00';
+  const filled=svg.replace(/HC/g,hc);
+  document.getElementById('m-hair').innerHTML=filled;
+  document.getElementById('m-hairback').innerHTML='';
+  updateBtnFace();
+}
+function setHatSVG(svg,show){
+  const hc=state.hatColor||'#cc00ff';
+  const filled=svg.replace(/HC/g,hc);
+  document.getElementById('m-hat').innerHTML=filled;
+  updateBtnFace();
+}
+function showAcc(id){const e=document.getElementById(id);if(e)e.removeAttribute('display');}
+function hideAcc(id){const e=document.getElementById(id);if(e)e.setAttribute('display','none');}
+function toggleAcc(id){const e=document.getElementById(id);if(!e)return;const h=e.getAttribute('display')==='none'||!e.hasAttribute('display')?false:true;if(h)e.setAttribute('display','none');else e.removeAttribute('display');}
+function setExpr(path,oval=false){const m=document.getElementById('m-mouth');if(m)m.setAttribute('d',path);}
+function wink(){const l=document.getElementById('m-irisL');if(l)l.setAttribute('ry','1');}
+
+function setSkin(el){
+  const v=el.dataset.v;
+  state.skinColor=v;
+  const shade=darken(v,20);
+  ['m-head','m-neck','m-earL','m-earR','bf-head','bf-neck'].forEach(id=>{const e=document.getElementById(id);if(e)e.setAttribute('fill',v);});
+  document.querySelectorAll('#skin-row .sw').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+  updateBtnFace();
+}
+function setHairColor(el){
+  const v=el.dataset.v;state.hairColor=v;
+  ['m-browL','m-browR','bf-brow-l','bf-brow-r'].forEach(id=>{const e=document.getElementById(id);if(e)e.setAttribute('stroke',v);});
+  ['m-irisL','m-irisR','bf-eyel','bf-eyer'].forEach(id=>{const e=document.getElementById(id);if(e&&(e.getAttribute('fill')==='#3d1f00'||!e.getAttribute('fill-set'))&&!e.dataset.custom)e.setAttribute('fill',v);});
+  document.querySelectorAll('#hair-row .sw').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+  // re-render hair with new color
+  const cur=document.getElementById('m-hair').innerHTML;
+  const newH=cur.replace(/fill="[^"]*"/g,(m,o)=>{const el2=document.getElementById('m-hair');return m;});
+  if(state.currentHairFn)state.currentHairFn();
+  updateBtnFace();
+}
+function setEyeColor(el){
+  const v=el.dataset.v;
+  ['m-irisL','m-irisR','bf-eyel','bf-eyer'].forEach(id=>{const e=document.getElementById(id);if(e){e.setAttribute('fill',v);e.dataset.custom='1';}});
+  document.querySelectorAll('#eye-row .sw').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+}
+function darken(hex,pct){return hex;}
+
+function updateBtnFace(){
+  const bf=document.getElementById('btnface');
+  const sk=state.skinColor||'#f5c5a3';
+  const hc=state.hairColor||'#3d1f00';
+  const bc=state.bodyColor||'#00e5ff';
+  if(bf){
+    const bfH=bf.getElementById?null:null;
+    ['bf-head','bf-neck'].forEach(id=>{const e=bf.getElementById?bf.getElementById(id):document.getElementById(id);if(e)e.setAttribute('fill',sk);});
+    ['bf-hair','bf-hairband'].forEach(id=>{const e=document.getElementById(id);if(e)e.setAttribute('fill',hc);});
+    const bb=document.getElementById('bf-body');if(bb)bb.setAttribute('fill',bc);
+  }
+}
+
+function buildUI(){
+  function makeGrid(containerId,items,activeFn){
+    const g=document.getElementById(containerId);if(!g)return;
+    items.forEach((item,i)=>{
+      const d=document.createElement('div');d.className='ci';
+      d.textContent=item.l;
+      if(item.c){d.style.borderBottom=`3px solid ${item.c}`;}
+      d.onclick=()=>{
+        if(activeFn)activeFn(item,d,g);
+        else{if(item.fn)item.fn();}
+        g.querySelectorAll('.ci').forEach(x=>x.classList.remove('on'));
+        d.classList.add('on');
+      };
+      g.appendChild(d);
+    });
+  }
+  makeGrid('hair-grid',hairStyles,(item,d,g)=>{state.currentHairFn=item.fn;item.fn();});
+  makeGrid('outfit-grid',outfits,(item,d)=>{
+    state.bodyColor=item.c;
+    document.getElementById('m-body').setAttribute('fill',item.c);
+    document.getElementById('m-shirt').setAttribute('fill','transparent');
+    const bb=document.getElementById('bf-body');if(bb)bb.setAttribute('fill',item.c);
+  });
+  makeGrid('hat-grid',hats,(item)=>{item.fn();});
+  makeGrid('glass-grid',glasses,(item)=>{item.fn();});
+  makeGrid('accgrid',accs,(item)=>{item.fn();});
+  makeGrid('expr-grid',exprs,(item)=>{item.fn();});
+}
+buildUI();
+</script>
+</body>
+</html>
